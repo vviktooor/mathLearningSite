@@ -9,7 +9,7 @@
   <img alt="stack: PHP · JavaScript · MariaDB" src="https://img.shields.io/badge/stack-PHP%20%C2%B7%20JavaScript%20%C2%B7%20MariaDB-3267E9?style=flat-square&labelColor=121B2B">
   <img alt="type: learning" src="https://img.shields.io/badge/type-learning-3267E9?style=flat-square&labelColor=121B2B">
   <a href="../../actions/workflows/ci.yml"><img alt="CI" src="../../actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="license: public" src="https://img.shields.io/badge/license-public-526077?style=flat-square&labelColor=121B2B">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-526077?style=flat-square&labelColor=121B2B">
 </p>
 
 **Website for practising addition, subtraction, multiplication and division.**
@@ -41,6 +41,12 @@ Open http://localhost:8080. On XAMPP point the virtual host at `public/`.
 
 Database settings come from environment variables (see `.env.example`): `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 
+## Usage
+
+- Practice: pick an operation, choose **Practice**, type the answer and click **Check**.
+- Test: choose **Test**, answer 10 questions, then save first name, last name and class. Saving writes one row to the `results` table.
+- Language: EN/PL in the header or `?lang=pl`.
+
 ## Test mode
 
 After ten questions the pupil sees the score and saves it; on a phone the layout stacks:
@@ -62,6 +68,7 @@ This README is available in English (default) and [Polish](README.pl.md). Interf
 | `db/schema.sql` | Results table |
 | `tests/` | Node tests for the quiz logic, PHP check for language parity |
 | `docs/screenshots/` | Screenshots from the running site |
+| `docs/` | Markdown docs in English; `docs/pl/` in Polish |
 
 ## Tests and quality
 
@@ -76,9 +83,16 @@ for f in public/*.php lang/*.php; do php -l "$f"; done
 | Tests | PASS (3/3 Node, 26/26 language keys) | 2026-11-25 |
 | php -l | PASS | 2026-11-25 |
 | Screenshots | PASS (PHP 8.3 + MariaDB, test saved to DB, EN and PL, desktop and phone) | 2026-11-25 |
+| `repo_check.py` (WR gate) | PASS | 2026-11-30 |
+
+## Documentation
+
+- [Deployment](docs/deployment.md): database, configuration, verify, roll back.
+- [User guide](docs/user-guide.md)
+- [Technical guide](docs/technical-guide.md)
 
 ## License
 
-No licence file: all rights reserved. Ask before reusing the code. Author: WR.
+Code under the [MIT License](LICENSE); documentation and screenshots under [CC BY 4.0](LICENSE-DOCS.md). Author: WR.
 
 Found a bug or have an idea? [Open an issue](../../issues).
