@@ -9,7 +9,7 @@
   <img alt="stack: PHP · JavaScript · MariaDB" src="https://img.shields.io/badge/stack-PHP%20%C2%B7%20JavaScript%20%C2%B7%20MariaDB-3267E9?style=flat-square&labelColor=121B2B">
   <img alt="typ: nauka" src="https://img.shields.io/badge/typ-nauka-3267E9?style=flat-square&labelColor=121B2B">
   <a href="../../actions/workflows/ci.yml"><img alt="CI" src="../../actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="licencja: publiczne" src="https://img.shields.io/badge/licencja-publiczne-526077?style=flat-square&labelColor=121B2B">
+  <img alt="licencja: MIT" src="https://img.shields.io/badge/licencja-MIT-526077?style=flat-square&labelColor=121B2B">
 </p>
 
 **Strona do ćwiczenia dodawania, odejmowania, mnożenia i dzielenia.**
@@ -41,6 +41,12 @@ Otwórz http://localhost:8080. W XAMPP ustaw katalog strony na `public/`.
 
 Ustawienia bazy pochodzą ze zmiennych środowiskowych (zobacz `.env.example`): `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 
+## Użycie
+
+- Nauka: wybierz działanie, tryb **Nauka**, wpisz odpowiedź i kliknij **Sprawdź**.
+- Sprawdzian: wybierz **Sprawdzian**, odpowiedz na 10 pytań i zapisz imię, nazwisko i klasę. Zapis dodaje jeden wiersz do tabeli `results`.
+- Język: EN/PL w nagłówku albo `?lang=pl`.
+
 ## Tryb sprawdzianu
 
 Po dziesięciu pytaniach uczeń widzi wynik i go zapisuje; na telefonie układ się składa:
@@ -62,6 +68,7 @@ Ten README jest po polsku i po [angielsku](README.md) (wersja domyślna). Interf
 | `db/schema.sql` | Tabela wyników |
 | `tests/` | Testy Node logiki quizu, kontrola PHP zgodności języków |
 | `docs/screenshots/` | Zrzuty z działającej strony |
+| `docs/` | Dokumentacja Markdown po angielsku; `docs/pl/` po polsku |
 
 ## Testy i jakość
 
@@ -76,9 +83,16 @@ for f in public/*.php lang/*.php; do php -l "$f"; done
 | Testy | PASS (3/3 Node, 26/26 kluczy językowych) | 2026-11-25 |
 | php -l | PASS | 2026-11-25 |
 | Zrzuty ekranu | PASS (PHP 8.3 + MariaDB, wynik zapisany w bazie, EN i PL, komputer i telefon) | 2026-11-25 |
+| `repo_check.py` (bramka WR) | PASS | 2026-11-30 |
+
+## Dokumentacja
+
+- [Wdrożenie](docs/pl/deployment.md): baza, konfiguracja, weryfikacja, rollback.
+- [Instrukcja użytkownika](docs/pl/user-guide.md)
+- [Instrukcja techniczna](docs/pl/technical-guide.md)
 
 ## Licencja
 
-Brak pliku licencji: wszelkie prawa zastrzeżone. Zapytaj przed ponownym użyciem kodu. Autor: WR.
+Kod na [licencji MIT](LICENSE); dokumentacja i zrzuty ekranu na [CC BY 4.0](LICENSE-DOCS.md). Autor: WR.
 
 Znalazłeś błąd albo masz pomysł? [Zgłoś go w Issues](../../issues).
